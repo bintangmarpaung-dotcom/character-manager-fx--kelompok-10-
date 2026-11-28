@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
@@ -20,28 +19,26 @@ public class CharacterManager {
         return true;
     }
 
+    public boolean isNameTaken(String name) {
+        if (name == null) {
+            return false;
+        }
+
+        for (Character character : characters) {
+            if (character.getName().equalsIgnoreCase(name.trim())) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
 
     public int getTotalCharacters() {
         return characters.size();
-    }
-
-    public boolean isNameTaken(String name) {
-        if (name == null || name.isBlank()) {
-            return false;
-        }
-
-        String target = name.trim();
-
-        for (Character character : characters) {
-            if (character.getName().equalsIgnoreCase(target)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     public double getAverageLevel() {
