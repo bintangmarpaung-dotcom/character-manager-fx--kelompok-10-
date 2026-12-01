@@ -81,6 +81,10 @@ public class ModelCheck {
                 !manager.addCharacter(
                         new Character("aria", CharacterType.MAGE, 10)));
 
+        check("Nama duplikat dengan huruf besar-kecil ditolak",
+        !manager.addCharacter(
+                new Character("ARIA", CharacterType.WARRIOR, 10)));
+
         // 9. Jumlah karakter benar
         check("Jumlah karakter benar",
                 manager.getTotalCharacters() == 1);
