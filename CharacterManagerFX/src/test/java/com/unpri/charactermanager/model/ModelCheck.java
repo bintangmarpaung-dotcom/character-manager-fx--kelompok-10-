@@ -59,6 +59,13 @@ public class ModelCheck {
         check("Level maksimum 99 diterima",
         maxLevel.getLevel() == 99);
 
+        // Level minimum karakter adalah 1
+        Character minLevel =
+        new Character("Dewi", CharacterType.WARRIOR, 1);
+
+        check("Level minimum 1 diterima",
+        minLevel.getLevel() == 1);
+
         // 6. MAGE tidak boleh memiliki level di atas 60
         expectError("MAGE level di atas 60 ditolak",
                 () -> new Character("Eka", CharacterType.MAGE, 61));
