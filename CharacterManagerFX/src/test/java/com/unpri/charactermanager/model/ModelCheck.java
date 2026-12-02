@@ -52,6 +52,20 @@ public class ModelCheck {
         expectError("Level di bawah 1 ditolak",
                 () -> new Character("Dika", CharacterType.WARRIOR, 0));
 
+        // Level maksimum karakter adalah 99
+        Character maxLevel =
+        new Character("Doni", CharacterType.WARRIOR, 99);
+
+        check("Level maksimum 99 diterima",
+        maxLevel.getLevel() == 99);
+
+        // Level minimum karakter adalah 1
+        Character minLevel =
+        new Character("Dewi", CharacterType.WARRIOR, 1);
+
+        check("Level minimum 1 diterima",
+        minLevel.getLevel() == 1);
+
         // 6. MAGE tidak boleh memiliki level di atas 60
         expectError("MAGE level di atas 60 ditolak",
                 () -> new Character("Eka", CharacterType.MAGE, 61));
@@ -66,6 +80,10 @@ public class ModelCheck {
         check("Nama duplikat ditolak",
                 !manager.addCharacter(
                         new Character("aria", CharacterType.MAGE, 10)));
+
+        check("Nama duplikat dengan huruf besar-kecil ditolak",
+        !manager.addCharacter(
+                new Character("ARIA", CharacterType.WARRIOR, 10)));
 
         // 9. Jumlah karakter benar
         check("Jumlah karakter benar",
