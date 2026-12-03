@@ -47,7 +47,9 @@ public class CharacterController {
         typeCombo.getSelectionModel().selectFirst();
 
         levelSpinner.setValueFactory(
-            new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99, 1)
+            new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0, Integer.MAX_VALUE, 1
+            )
         );
 
         levelSpinner.setEditable(true);
@@ -99,8 +101,10 @@ public class CharacterController {
 
         handleReset();
 
-        showSuccess("Karakter " + character.getName()
-                + " berhasil disimpan!");
+        showSuccess(
+            "Karakter " + character.getName()
+            + " berhasil disimpan!"
+        );
 
         refreshList();
     }
@@ -134,8 +138,10 @@ public class CharacterController {
         countLabel.setText(total + " karakter");
 
         avgLevelLabel.setText(
-            String.format("Rata-rata level: %.1f",
-                manager.getAverageLevel())
+            String.format(
+                "Rata-rata level: %.1f",
+                manager.getAverageLevel()
+            )
         );
 
         statusLabel.setText(
