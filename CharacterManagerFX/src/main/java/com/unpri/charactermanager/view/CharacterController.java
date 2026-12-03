@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.view;
 
 import com.unpri.charactermanager.model.Character;
@@ -8,17 +9,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
-imporimport javafx.scene.control.SpinnerValueFactory;t javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 public class CharacterController {
-
-    levelSpinner.setValueFactory(
-    new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99, 1)
-);
-
-levelSpinner.setEditable(true);
 
     @FXML
     private TextField nameField;
@@ -46,29 +41,27 @@ levelSpinner.setEditable(true);
 
     private CharacterManager manager;
 
-    // Mengatur pilihan role dan level
     @FXML
     public void initialize() {
         typeCombo.getItems().setAll(CharacterType.values());
         typeCombo.getSelectionModel().selectFirst();
 
         levelSpinner.setValueFactory(
-            new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99, 1)
+            new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0, Integer.MAX_VALUE, 1
+            )
         );
 
         levelSpinner.setEditable(true);
     }
 
-    // Menerima Model dari aplikasi utama
     public void setManager(CharacterManager manager) {
         this.manager = manager;
         refreshList();
     }
 
-    // Menyimpan karakter
     @FXML
     private void handleSave() {
-
         clearMessage();
 
         if (manager == null) {
@@ -108,16 +101,16 @@ levelSpinner.setEditable(true);
 
         handleReset();
 
-        showSuccess("Karakter " + character.getName()
-        + " berhasil disimpan!");
+        showSuccess(
+            "Karakter " + character.getName()
+            + " berhasil disimpan!"
+        );
 
         refreshList();
     }
 
-    // Mengosongkan input
     @FXML
     private void handleReset() {
-
         nameField.clear();
 
         if (!typeCombo.getItems().isEmpty()) {
@@ -129,9 +122,7 @@ levelSpinner.setEditable(true);
         clearMessage();
     }
 
-    // Memperbarui daftar dan statistik karakter
     private void refreshList() {
-
         if (manager == null) {
             return;
         }
@@ -147,8 +138,10 @@ levelSpinner.setEditable(true);
         countLabel.setText(total + " karakter");
 
         avgLevelLabel.setText(
-            String.format("Rata-rata level: %.1f",
-                manager.getAverageLevel())
+            String.format(
+                "Rata-rata level: %.1f",
+                manager.getAverageLevel()
+            )
         );
 
         statusLabel.setText(
@@ -156,9 +149,7 @@ levelSpinner.setEditable(true);
         );
     }
 
-    // Membuat tampilan kartu karakter
     private Label createCard(Character character) {
-
         Label card = new Label(
             "Nama: " + character.getName()
             + "\nRole: " + character.getType()
@@ -182,19 +173,16 @@ levelSpinner.setEditable(true);
         return card;
     }
 
-    // Menampilkan pesan kesalahan
     private void showError(String message) {
         messageLabel.setText(message);
         messageLabel.setStyle("-fx-text-fill: #e74c3c;");
     }
 
-    // Menampilkan pesan berhasil
     private void showSuccess(String message) {
         messageLabel.setText(message);
         messageLabel.setStyle("-fx-text-fill: #2ecc71;");
     }
 
-    // Menghapus pesan
     private void clearMessage() {
         messageLabel.setText("");
     }
