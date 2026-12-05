@@ -8,17 +8,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
-imporimport javafx.scene.control.SpinnerValueFactory;t javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 public class CharacterController {
-
-    levelSpinner.setValueFactory(
-    new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99, 1)
-);
-
-levelSpinner.setEditable(true);
 
     @FXML
     private TextField nameField;
