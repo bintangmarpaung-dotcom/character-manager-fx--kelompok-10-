@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.view;
 
 import com.unpri.charactermanager.model.Character;
@@ -40,29 +41,27 @@ public class CharacterController {
 
     private CharacterManager manager;
 
-    // Mengatur pilihan role dan level
     @FXML
     public void initialize() {
         typeCombo.getItems().setAll(CharacterType.values());
         typeCombo.getSelectionModel().selectFirst();
 
         levelSpinner.setValueFactory(
-            new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99, 1)
+            new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0, Integer.MAX_VALUE, 1
+            )
         );
 
         levelSpinner.setEditable(true);
     }
 
-    // Menerima Model dari aplikasi utama
     public void setManager(CharacterManager manager) {
         this.manager = manager;
         refreshList();
     }
 
-    // Menyimpan karakter
     @FXML
     private void handleSave() {
-
         clearMessage();
 
         if (manager == null) {
@@ -102,16 +101,16 @@ public class CharacterController {
 
         handleReset();
 
-        showSuccess("Karakter " + character.getName()
-        + " berhasil disimpan!");
+        showSuccess(
+            "Karakter " + character.getName()
+            + " berhasil disimpan!"
+        );
 
         refreshList();
     }
 
-    // Mengosongkan input
     @FXML
     private void handleReset() {
-
         nameField.clear();
 
         if (!typeCombo.getItems().isEmpty()) {
@@ -123,9 +122,7 @@ public class CharacterController {
         clearMessage();
     }
 
-    // Memperbarui daftar dan statistik karakter
     private void refreshList() {
-
         if (manager == null) {
             return;
         }
@@ -141,8 +138,10 @@ public class CharacterController {
         countLabel.setText(total + " karakter");
 
         avgLevelLabel.setText(
-            String.format("Rata-rata level: %.1f",
-                manager.getAverageLevel())
+            String.format(
+                "Rata-rata level: %.1f",
+                manager.getAverageLevel()
+            )
         );
 
         statusLabel.setText(
@@ -150,9 +149,7 @@ public class CharacterController {
         );
     }
 
-    // Membuat tampilan kartu karakter
     private Label createCard(Character character) {
-
         Label card = new Label(
             "Nama: " + character.getName()
             + "\nRole: " + character.getType()
@@ -176,19 +173,16 @@ public class CharacterController {
         return card;
     }
 
-    // Menampilkan pesan kesalahan
     private void showError(String message) {
         messageLabel.setText(message);
         messageLabel.setStyle("-fx-text-fill: #e74c3c;");
     }
 
-    // Menampilkan pesan berhasil
     private void showSuccess(String message) {
         messageLabel.setText(message);
         messageLabel.setStyle("-fx-text-fill: #2ecc71;");
     }
 
-    // Menghapus pesan
     private void clearMessage() {
         messageLabel.setText("");
     }
