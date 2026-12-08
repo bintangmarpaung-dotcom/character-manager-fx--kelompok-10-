@@ -5,7 +5,7 @@ Dokumen ini menjadi kesepakatan teknis antara Model, View, dan Controller agar k
 ## 1. Model (Milik: Micka)
 
 Folder:
-`src/main/java/com/unpri/charactermanager/model/`
+`CharacterManagerFX/src/main/java/com/unpri/charactermanager/model/`
 
 Class:
 - Character
@@ -24,13 +24,13 @@ Method CharacterManager:
 
 Aturan:
 - Model tidak boleh mengimpor javafx.* maupun javax.swing.*.
-- Model v0.6 tidak diubah, kecuali menambahkan getAverageLevel() jika belum tersedia.
+- - Aturan bisnis dan validasi Model v0.6 dipertahankan. Penyesuaian package dan API dilakukan sesuai kontrak v0.7.
 - Model Manager membuat ModelCheck dengan minimal 6 pemeriksaan.
 
 ## 2. View / FXML (Milik: Bintang)
 
 Berkas:
-`src/main/resources/com/unpri/charactermanager/view/CharacterView.fxml`
+`CharacterManagerFX/src/main/resources/com/unpri/charactermanager/view/CharacterView.fxml`
 
 fx:controller:
 `com.unpri.charactermanager.view.CharacterController`
@@ -58,6 +58,9 @@ Tombol dan event:
 
 Class:
 `com.unpri.charactermanager.view.CharacterController`
+
+Lokasi:
+`CharacterManagerFX/src/main/java/com/unpri/charactermanager/view/CharacterController.java`
 
 | Method | Keterangan |
 |---|---|
