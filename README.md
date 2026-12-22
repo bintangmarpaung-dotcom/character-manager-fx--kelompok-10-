@@ -336,8 +336,7 @@ Setiap anggota membuat analisis individu sesuai ketentuan tugas AP22 dengan panj
 
 ---
 
-**Link Slide Presentasi** https://docs.google.com/presentation/d/1SUZn9P1-Y8Is-c_5TpPn84GAWT4-nvno/edit?usp=sharing&ouid=117033899564174917566&rtpof=true&sd=true
-
+**Link Slide Presentasi** https://docs.google.com/presentation/d/1zvALQWgeJNI5P-9tcPh5WHQMsy_oX03T/edit?usp=sharing&ouid=107640005673538678991&rtpof=true&sd=true
 **Repository GitHub:** https://github.com/bintangmarpaung-dotcom/character-manager-fx--kelompok-10-
 
 **Versi Proyek:** v0.7
